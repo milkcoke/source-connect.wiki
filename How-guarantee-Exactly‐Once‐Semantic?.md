@@ -3,7 +3,7 @@
 # Offset Topic
 S3 Source Connect uses the internal topic <br>
 Why should we use internal topic in kafka? <br>
-We can use kafka transactional producer from it.
+Because we can use kafka transactional producer from it.
 
 ## Transaction
 Make a transaction including operation (1) and (2)
