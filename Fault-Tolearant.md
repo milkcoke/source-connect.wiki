@@ -1,6 +1,5 @@
 Application failure can occur especially delivering large file messages to kafka. <br>
-Offset management is required for supporting restart at the specific offset on file. <br>
-Even though failure occurs.
+Offset management is required for supporting that application process from the specific offset of the file even though failure occurs.
 
 # Offset Topic
 S3 Source Connect uses the internal topic <br>
