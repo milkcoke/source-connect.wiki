@@ -2,11 +2,11 @@
 Single Process - Single File - Single Transactional Producer.
 
 ## Why?
-It's hard to separate job units in a single file.
+It's hard to separate job units in a single file. <br>
 So, the job unit is the file.
 
-Easy to track which file failure occurring than multiple files in a single job.
-If handling multiple files in a single process, It's hard to track which file is failure point.
+Easy to track which file failure occurring than multiple files in a single job. <br>
+If handling multiple files in a single process, It's hard to track which file is failure point. <br>
 Even knowing that by logging. 
 
 transactional.id is different according to job unit.
