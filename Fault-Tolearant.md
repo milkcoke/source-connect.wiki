@@ -1,9 +1,13 @@
-
+Application failure can occur especially delivering large file messages to kafka. <br>
+Offset management is required for supporting restart at the specific offset on file. <br>
+Even though failure occurs.
 
 # Offset Topic
 S3 Source Connect uses the internal topic <br>
 Why should we use internal topic in kafka? <br>
 Because we can use kafka transactional producer from it.
+
+
 
 ## Transaction
 Make a transaction including operation (1) and (2)
