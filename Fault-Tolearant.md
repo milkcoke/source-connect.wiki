@@ -29,6 +29,27 @@ segment.bytes = 16777216 # 16MB
 ```
 
 
+## Initialization
+#### (1) Get the partition by Record Key (file name)
+
+#### (2) SCAN the partition forard
+poll() from beginning offset ~ end offset
+Update the offset using seek(offset) API until last offset <= end offset
+
+
+> Q. endOffset is Current Offset that partition? or real record is saved offset?
+-> Next Offset that partition not yet saved
+
+while (lastOffset < endOffset) {
+}
+1. seek(begninning offset)
+2. poll()
+3. Update current offset as last offset number + 1 got poll()
+4. Update LastOffset if there's a matched record key having max offset value
+
+> It's not possible to get empty list from poll() since fetch response return even though the offset (seeked by) return records.
+
+
 
 ## Transaction
 Make a transaction including operation (1) and (2)
