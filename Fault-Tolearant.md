@@ -47,8 +47,8 @@ while (lastOffset < endOffset) {
 3. Update current offset as last offset number + 1 got poll()
 4. Update LastOffset if there's a matched record key having max offset value
 
-> It's not possible to get empty list from poll() since fetch response return even though the offset (seeked by) return records.
-
+> It's not possible to get empty list from poll() since fetch response return records <br></br> 
+even though the offset is already compacted (seeked by) 
 
 
 ## Transaction
