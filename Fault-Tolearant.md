@@ -36,16 +36,16 @@ segment.bytes = 16777216 # 16MB
 poll() from beginning offset ~ end offset
 Update the offset using seek(offset) API until last offset <= end offset
 
-
 > Q. endOffset is Current Offset that partition? or real record is saved offset?
 -> Next Offset that partition not yet saved
 
-while (lastOffset < endOffset) {
+while (currentOffset < endOffset) {
 }
 1. seek(begninning offset)
 2. poll()
 3. Update current offset as last offset number + 1 got poll()
-4. Update LastOffset if there's a matched record key having max offset value
+4. Update LastOffsetRecord if there's a matched record key having max offset value
+5. Iterate 2 ~ 4 until currentOffset < endOffset
 
 > It's not possible to get empty list from poll() since fetch response return records <br></br> 
 even though the offset is already compacted (seeked by) 
