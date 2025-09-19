@@ -11,8 +11,10 @@ Even knowing that by logging.
 
 transactional.id is different according to job unit.
 
-## k8s job
-Kubernetes job is appropriate for this use case
-1. Resource is retrieved after the job completion
-2. Easy to track status of the job
+## k8s - indexed job
+Kubernetes indexed job is appropriate for this use case
+1. The resource is retrieved after the job completion
+2. Easy to track the status of the job
 3. Adjust failure and restart policy
+4. Many jobs are separated by the job index.
+
