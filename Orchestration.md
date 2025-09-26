@@ -11,12 +11,13 @@ Even knowing that by logging.
 
 transactional.id is different according to job unit.
 
-## Local 
+## Local Mode
 Single process handles files in the local. \
 You can start the local mode when you have to handle a few files AWS S3, Azure Blob, Local file thoguh.
 
 
-## k8s - indexed job
+## Kubernetes Mode
+
 Kubernetes indexed job is appropriate for this use case
 1. The resource is retrieved after the job completion
 2. Easy to track the status of the job
