@@ -9,7 +9,6 @@ Easy to track which file failure occurring than multiple files in a single job. 
 If handling multiple files in a single process, It's hard to track which file is failure point. <br>
 Even knowing that by logging. 
 
-transactional.id is different according to job unit.
 
 ## Local Mode
 Single process handles files in the local. \
@@ -23,4 +22,18 @@ Kubernetes indexed job is appropriate for this use case
 2. Easy to track the status of the job
 3. Adjust failure and restart policy
 4. Many jobs are separated by the job index.
+
+
+## Configuration
+
+```yaml
+app:
+  jobCount: 1 # should be greater than or equal to the 1
+  offsetManagerBaseUrl: localhost://8080 # OffsetMangaer base url
+
+  storageType: local # local, s3, azure
+  filePaths:
+    - C://Users/milkcoke/Downloads/logs
+    - C://Users/milkcoke/Downloads/logs2
+```
 
