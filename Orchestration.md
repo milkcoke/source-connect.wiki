@@ -41,11 +41,37 @@ app:
 ## Worker
 The worker is process and where the tasks are executed.
 
+> In Local mode, Worker is to be 1 < No, Support multiple worker in local mode.  \
+For supporting multiple worker on local, only worker numbering is required.
+
+
 ## Task
 Task is a job unit of the pipeline. It resides in the worker. \
 The task receives the file list from the TaskAssignor.
 
 <img width="960" height="540" alt="worker-task" src="https://github.com/user-attachments/assets/fba4a689-ed6f-4474-a5f6-5c1d84f2d83e" />
+
+
+## Task assignment of worker
+
+- W: Total Worker Count
+- T: Total Task Count
+- q: $floor(\frac{W}{T})$
+- r: $T\ mod\ W$
+- t: $Worker_{index} \ (w=0,1, ... W - 1) $
+- $s_t : w * q + min(w,r)$
+- $e_t : (w + 1) * q + min(w + 1, r) -1 $
+
+Worker w's task set is ${i | s_w \leq i \leq e_w }$
+
+Suppose the number of worker is 3 and task is 8
+
+- Worker 0: Task-0, Task-1, Task-2
+- Worker 1: Task-3, Task-4, Task-5
+- Worker 2: Task-6, Task-7
+
+<img width="960" height="540" alt="worker-task-assignment" src="https://github.com/user-attachments/assets/e9ddc984-bfc9-47eb-b5eb-c001aada7b8d" />
+
 
 ## File assignment of task
 
@@ -58,16 +84,10 @@ The task receives the file list from the TaskAssignor.
 - $e_t : (t + 1) * q + min(t + 1, r) -1 $
 
 
-Task t's File index set is as shown below
-
-$$
-{i | s_t \leq i \leq e_t } 
-$$
+Task t's File index set is ${i | s_t \leq i \leq e_t }$
 
 
 <img width="960" height="540" alt="TaskAssignment" src="https://github.com/user-attachments/assets/18305823-14a4-4938-964d-c756a169f4a7" />
-
-
 
 
 
