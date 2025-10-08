@@ -70,7 +70,7 @@ Suppose the number of worker is 3 and task is 8
 - Worker 1: Task-3, Task-4, Task-5
 - Worker 2: Task-6, Task-7
 
-<img width="960" height="540" alt="worker-task-assignment" src="https://github.com/user-attachments/assets/e9ddc984-bfc9-47eb-b5eb-c001aada7b8d" />
+<img width="960" height="540" alt="worker-task-assignment" src="https://github.com/user-attachments/assets/b70d941a-653c-4fbb-a3ff-5d1f06b3ecb4" />
 
 
 ## File assignment of task
