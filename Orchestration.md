@@ -52,7 +52,7 @@ The task receives the file list from the TaskAssignor.
 <img width="960" height="540" alt="worker-task" src="https://github.com/user-attachments/assets/fba4a689-ed6f-4474-a5f6-5c1d84f2d83e" />
 
 
-## Task assignment of worker
+### Task assignment of worker
 
 - W: Total Worker Count
 - T: Total Task Count
@@ -73,7 +73,7 @@ Suppose the number of worker is 3 and task is 8
 <img width="960" height="540" alt="worker-task-assignment" src="https://github.com/user-attachments/assets/b70d941a-653c-4fbb-a3ff-5d1f06b3ecb4" />
 
 
-## File assignment of task
+### File assignment of task
 
 - N: Total File Count
 - T: Total Task Count
@@ -90,5 +90,28 @@ Task t's File index set is ${i | s_t \leq i \leq e_t }$
 <img width="960" height="540" alt="TaskAssignment" src="https://github.com/user-attachments/assets/18305823-14a4-4938-964d-c756a169f4a7" />
 
 
+
+---
+
+## 실행 절차
+1. Configuration 에 따라 Worker 가 생성된다. \
+Worker Count - 1 을 넘어서는 Worker 는 생성될 수 없다.
+2. Worker 는 Task 를 생성한다.
+3. TaskAssignor 는 File 을 Task 에게 assign 한다.
+4. 각각의 Task 는 할당받은 파일을 처리하기 시작한다.
+5. 모든 파일을 처리한 Task 는 close 된다.
+
+
+### Worker 역할
+- TaskBuilder \
+테스크를 생성하는 방식을 클래스 내에 정의한다.
+
+- startTask \
+생성한 테스크를 실행한다. \
+테스크는 Runnable 을 상속받기 때문에 executor submit을 실행한다.
+
+- assignFilesToTask \
+파일 목록을 테스크에 전달한다. \
+이 역할은 Worker 가 아닌 TaskAssignor 라는 인터페이스가 별도로 실행한다.
 
 
