@@ -56,9 +56,9 @@ The task receives the file list from the TaskAssignor.
 
 - W: Total Worker Count
 - T: Total Task Count
-- q: $floor(\frac{W}{T})$
+- q: $floor(\frac{T}{W})$
 - r: $T\ mod\ W$
-- t: $Worker_{index} \ (w=0,1, ... W - 1) $
+- w: $Worker_{index} \ (w=0,1, ... W - 1) $
 - $s_t : w * q + min(w,r)$
 - $e_t : (w + 1) * q + min(w + 1, r) -1 $
 
@@ -103,8 +103,6 @@ Worker Count - 1 을 넘어서는 Worker 는 생성될 수 없다.
 
 
 ### Worker 역할
-- TaskBuilder \
-테스크를 생성하는 방식을 클래스 내에 정의한다.
 
 - startTask \
 생성한 테스크를 실행한다. \
