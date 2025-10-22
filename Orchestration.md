@@ -23,21 +23,6 @@ Kubernetes indexed job is appropriate for this use case
 3. Adjust failure and restart policy
 4. Many jobs are separated by the job index.
 
-
-## Configuration
-
-```yaml
-app:
-  workerCount: 3 # should be greater than or equal to the 1
-  taskCount: 8 # task count should be greater than or equal to the workerCount
-  offsetManagerBaseUrl: localhost://8080 # OffsetMangaer base url
-
-  storageType: local # local, s3, azure
-  filePaths:
-    - C://Users/milkcoke/Downloads/logs
-    - C://Users/milkcoke/Downloads/logs2
-```
-
 ## Worker
 The worker is process and where the tasks are executed.
 
