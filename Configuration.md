@@ -37,6 +37,7 @@ app:
 ```
 
 
+
 ### App Configuration
 
 | Name                 | Description                     |
@@ -53,6 +54,16 @@ app:
 | type  | External file storage type e.g. local, s3, blob |
 | paths | Target file path list handled                   |
 | filters | File filter conditions, this is can be ommitted (No Condition) |
+
+#### Filters 
+```yaml
+filters:
+  - type: FileFilterType
+    expressions: <regex | string>
+```
+
+You can provide `expressions` using [java regex](https://docs.oracle.com/javase/8/docs/api/java/util/regex/package-summary.html) or sting
+
 
 
 
