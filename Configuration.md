@@ -1,13 +1,11 @@
-
+## Design principal
+Source Connector support `yaml` configuration file. \
+User can declare source storage, the way transforming, target storage in a declartive way
 
 ## Example
 
 ```yaml
-app:
-  workerCount: 3 # should be greater than or equal to the 1
-  taskCount: 8 # task count should be greater than or equal to the workerCount
-  offsetManagerBaseUrl: localhost://8080 # OffsetMangaer base url
-
+source:
   storage:
     type: local # local, s3, azure
     paths:
@@ -18,14 +16,14 @@ app:
       filters: # Make the CompositeFileValdiator in order
        - type: exclude
          expressions:
-          - '*empty*'
+          - '.*empty.*'
       - type: extension
         expressions:
           - .ndjson
           - .csv
       - type: include
         expressions:
-          - '*milkcoke*'
+          - '.*milkcoke.*'
 
     s3: # AWS S3
       bucket: my-bucket
@@ -34,6 +32,22 @@ app:
     blob: # Microsoft Azure Blob
       containers:
       connectionString:
+
+transform:
+  pipelines: # Define the way how to map and filter the log in files.
+    - type: trim
+    - type: skipBlank
+
+target:
+  kafka:
+    offset-topic: offset-topic # offset records are produced
+    sink-topic: target-topic # real records produced
+
+app:
+  workerCount: 3 # should be greater than or equal to the 1
+  taskCount: 8 # task count should be greater than or equal to the workerCount
+  offsetManagerBaseUrl: localhost://8080 # OffsetMangaer base url
+
 ```
 
 
@@ -53,9 +67,10 @@ app:
 | ----- | ----------------------------------------------- |
 | type  | External file storage type e.g. local, s3, blob |
 | paths | Target file path list handled                   |
-| filters | File filter conditions, this is can be ommitted (No Condition) |
 
-#### Filters 
+### Configs
+
+
 ```yaml
 filters:
   - type: FileFilterType
