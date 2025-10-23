@@ -2,7 +2,7 @@
 Source Connector support `yaml` configuration file. \
 User can declare source storage, the way transforming, target storage in a declartive way
 
-## Example
+## Example Overview
 
 ```yaml
 source:
@@ -52,15 +52,8 @@ app:
 
 
 
-### App Configuration
 
-| Name                 | Description                     |
-| -------------------- | ------------------------------- |
-| workerCount          | Total count of process (worker) |
-| taskCount            | Total count of threads          |
-| offsetManagerBaseUrl | OffsetManager base URL          |
-
-
+# Source
 ### Storage Configuration
 
 | Name  | Description                                     |
@@ -80,5 +73,42 @@ filters:
 You can provide `expressions` using [java regex](https://docs.oracle.com/javase/8/docs/api/java/util/regex/package-summary.html) or sting
 
 
+
+# Transform
+User define the way how to transform each line Log in the Files.
+
+### Pipeline
+Consists of multiple processors
+
+### Processor
+Data transformer supporting operation like filter, map .
+Processor is created by `type` keyword in order you defined.
+
+| `type` keyword | Processor            | Description                       |
+| -------------- | -------------------- | --------------------------------- |
+| trim           | TrimMapperProcessor  | Remove the whitespaces in the Log |
+| skipBlank      | EmptyFilterProcessor | Filter out the empty or blank log |
+
+```yaml
+transform:
+  pipeline:
+    - type: trim
+    - type: skipBlank
+```
+
+This pipeline consists of two processor (trim, skipBlank) .
+So pipeline is trim -> skipBlank
+
+# Target
+Configruation
+
+# App
+Configuration
+
+| Name                 | Description                     |
+| -------------------- | ------------------------------- |
+| workerCount          | Total count of process (worker) |
+| taskCount            | Total count of threads          |
+| offsetManagerBaseUrl | OffsetManager base URL          |
 
 
