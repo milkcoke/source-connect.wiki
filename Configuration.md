@@ -14,17 +14,18 @@ app:
       - C://Users/milkcoke/Downloads/logs
       - C://Users/milkcoke/Downloads/logs2
 
-    filters: # Make the CompositeFileValdiator in order
-     - type: exclude
-       expressions:
-        - '*empty*'
-    - type: extension
-      expressions:
-        - .ndjson
-        - .csv
-    - type: include
-      expressions:
-        - '*milkcoke*'
+    configs:
+      filters: # Make the CompositeFileValdiator in order
+       - type: exclude
+         expressions:
+          - '*empty*'
+      - type: extension
+        expressions:
+          - .ndjson
+          - .csv
+      - type: include
+        expressions:
+          - '*milkcoke*'
 
     s3: # AWS S3
       bucket: my-bucket
