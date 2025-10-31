@@ -107,8 +107,8 @@ So pipeline is trim -> skipBlank
 ```yaml
 target:
   kafka:
-    offsetTopic: offset-topic
-    sinkTopic: target-topic
+    offsetTopic: offset-topic # Offset topic name for storing offset records 
+    sinkTopic: target-topic # Downstream topic name
 ```
 
 | Property  | Description |
