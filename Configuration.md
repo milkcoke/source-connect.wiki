@@ -33,7 +33,7 @@ source:
       containers:
       connectionString:
 
-transform:
+processing:
   pipelines: # Define the way how to map and filter the log in files.
     - type: trim
     - type: skipBlank
@@ -74,39 +74,58 @@ You can provide `expressions` using [java regex](https://docs.oracle.com/javase/
 
 
 
-# Transform
-User define the way how to transform each line Log in the Files.
+# Processing
+User define the way how to procesing each line Log in the Files.
 
 ### Pipeline
 Consists of multiple processors
 
+
 ### Processor
 Data transformer supporting operation like filter, map .
 Processor is created by `type` keyword in order you defined.
+
+
+```yaml
+processing:
+  pipelines: # Define the way how to map and filter the log in files.
+    - type: trim
+    - type: skipBlank
+```
 
 | `type` keyword | Processor            | Description                       |
 | -------------- | -------------------- | --------------------------------- |
 | trim           | TrimMapperProcessor  | Remove the whitespaces in the Log |
 | skipBlank      | EmptyFilterProcessor | Filter out the empty or blank log |
 
-```yaml
-transform:
-  pipeline:
-    - type: trim
-    - type: skipBlank
-```
 
 This pipeline consists of two processor (trim, skipBlank) .
 So pipeline is trim -> skipBlank
 
 # Target
+
+```yaml
+target:
+  kafka:
+    offsetTopic: offset-topic
+    sinkTopic: target-topic
+```
+
 | Property  | Description |
 |-----------|-------------|
 |offsetTopic| Offset topic name |
 |sinkTopic  | Sink topic name |
 
 # App
-Configuration
+
+
+
+```yaml
+app:
+  workerCount: 3 # should be greater than or equal to the 1
+  taskCount: 8 # task count should be greater than or equal to the workerCount
+  offsetManagerBaseUrl: localhost://8080 # OffsetMangaer base url
+```
 
 | Property             | Description                     |
 | -------------------- | ------------------------------- |
