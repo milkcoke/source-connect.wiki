@@ -40,8 +40,8 @@ transform:
 
 target:
   kafka:
-    offset-topic: offset-topic # offset records are produced
-    sink-topic: target-topic # real records produced
+    offsetTopic: offset-topic # offset records are produced
+    sinkTopic: target-topic # real records produced
 
 app:
   workerCount: 3 # should be greater than or equal to the 1
