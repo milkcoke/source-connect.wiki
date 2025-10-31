@@ -7,13 +7,13 @@ User can declare source storage, the way transforming, target storage in a decla
 ```yaml
 source:
   storage:
-    type: local # local, s3, azure
+    type: local
     paths:
       - C://Users/milkcoke/Downloads/logs
       - C://Users/milkcoke/Downloads/logs2
 
     configs:
-      filters: # Make the CompositeFileValdiator in order
+      filters: 
        - type: exclude
          expressions:
           - '.*empty.*'
@@ -34,19 +34,19 @@ source:
       connectionString:
 
 processing:
-  pipelines: # Define the way how to map and filter the log in files.
+  pipelines: 
     - type: trim
     - type: skipBlank
 
 target:
   kafka:
-    offsetTopic: offset-topic # offset records are produced
-    sinkTopic: target-topic # real records produced
+    offsetTopic: offset-topic
+    sinkTopic: target-topic
 
 app:
-  workerCount: 3 # should be greater than or equal to the 1
-  taskCount: 8 # task count should be greater than or equal to the workerCount
-  offsetManagerBaseUrl: localhost://8080 # OffsetMangaer base url
+  workerCount: 3
+  taskCount: 8 
+  offsetManagerBaseUrl: localhost://8080 
 
 ```
 
@@ -78,8 +78,8 @@ You can provide `expressions` using [java regex](https://docs.oracle.com/javase/
 User define the way how to procesing each line Log in the Files.
 
 ### Pipeline
-Consists of multiple processors
-
+Consists of multiple processors \
+User define the way how to map and filter the log in files.
 
 ### Processor
 Data transformer supporting operation like filter, map .
