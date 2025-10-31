@@ -56,10 +56,10 @@ app:
 # Source
 ### Storage Configuration
 
-| Name  | Description                                     |
-| ----- | ----------------------------------------------- |
-| type  | External file storage type e.g. local, s3, blob |
-| paths | Target file path list handled                   |
+| Property | Description                                     |
+| -------- | ----------------------------------------------- |
+| type     | External file storage type e.g. local, s3, blob |
+| paths    | Target file path list handled                   |
 
 ### Configs
 
@@ -100,12 +100,15 @@ This pipeline consists of two processor (trim, skipBlank) .
 So pipeline is trim -> skipBlank
 
 # Target
-Configruation
+| Property  | Description |
+|-----------|-------------|
+|offsetTopic| Offset topic name |
+|sinkTopic  | Sink topic name |
 
 # App
 Configuration
 
-| Name                 | Description                     |
+| Property             | Description                     |
 | -------------------- | ------------------------------- |
 | workerCount          | Total count of process (worker) |
 | taskCount            | Total count of threads          |
