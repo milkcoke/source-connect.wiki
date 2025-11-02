@@ -46,7 +46,7 @@ target:
 app:
   workerCount: 3
   taskCount: 8 
-  offsetManagerBaseUrl: localhost://8080 
+  offsetManagerBaseUrl: http://localhost:8080 
 
 ```
 
