@@ -26,7 +26,6 @@ source:
           - '.*milkcoke.*'
 
     s3: # AWS S3
-      bucket: my-bucket
       region: ap-northeast-2
 
     blob: # Microsoft Azure Blob
