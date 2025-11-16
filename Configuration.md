@@ -9,8 +9,8 @@ source:
   storage:
     type: local
     paths:
-      - C://Users/milkcoke/Downloads/logs
-      - C://Users/milkcoke/Downloads/logs2
+      - file:///Users/milkcoke/Downloads/logs
+      - file:///Users/milkcoke/Downloads/logs2
 
     configs:
       filters: 
@@ -60,6 +60,46 @@ app:
 | type     | External file storage type e.g. local, s3, blob |
 | paths    | Target file path list handled                   |
 
+
+### Define path in URI format
+
+|Storage Type| Syntax | Example |
+|------------|--------|---------|
+|LocalFile | `file:///{absolute file path}` | `file:///Users/milkcoke/a.txt` |
+|AWS S3 | `s3://{bucket}/{key}` | `s3://my-bucket/my-directory/a.txt` |
+
+
+### Why URI format?
+#### (1) URI supports OS-neutral syntax.
+OS uses different separator in File System.
+
+```yaml
+- C:\\Users\milkcoke\a.txt # Windows `\`
+- Users/milkcoke/a.txt # MacOS `/`
+- home/milkcoke/a.txt # Linux `/`
+```
+
+URI supports OS-neutral syntax as shown below.
+
+```yaml
+- file:///C:/Users/milkcoke/a.txt # Windows
+- file:///Users/milkcoke/a.txt # MacOS
+- file:///home/milkcoke/a.txt # Linux
+```
+
+
+#### (2) One abstraction over all FileSystem.
+Support multiple storage types using a uniform URI-based syntax. \
+Suppose you later extend your system to support additional storage backends such as Google Cloud Storage (GCS) and Azure Blob Storage.
+
+| Storage Type | Syntax | Example |
+|--------------|--------|---------|
+| Local File | `file:///{absolute-file-path}` | `file:///Users/milkcoke/a.txt` |
+| AWS S3 | `s3://{bucket}/{key}` | `s3://my-bucket/my-directory/a.txt` |
+| Google Cloud Storage | `gs://{bucket}/{object}` | `gs://my-gcs-bucket/data/file.txt` |
+| Azure Blob Storage | `https://{account}.blob.core.windows.net/{container}/{blob-path}` | `https://myaccount.blob.core.windows.net/images/photo.jpg` 
+
+
 ### Configs
 
 
@@ -69,7 +109,7 @@ filters:
     expressions: <regex | string>
 ```
 
-You can provide `expressions` using [java regex](https://docs.oracle.com/javase/8/docs/api/java/util/regex/package-summary.html) or sting
+You can provide `expressions` using [java regex](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/package-summary.html) or sting
 
 
 
