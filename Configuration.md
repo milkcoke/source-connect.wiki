@@ -45,7 +45,8 @@ target:
 app:
   workerCount: 3
   taskCount: 8 
-  offsetManagerBaseUrl: http://localhost:8080 
+  offsetManager:
+    baseUrl: http://localhost:8080 
 
 ```
 
@@ -160,16 +161,33 @@ target:
 
 
 ```yaml
-app:
+connect:
   workerCount: 3 # should be greater than or equal to the 1
   taskCount: 8 # task count should be greater than or equal to the workerCount
-  offsetManagerBaseUrl: localhost://8080 # OffsetMangaer base url
 ```
 
 | Property             | Description                     |
 | -------------------- | ------------------------------- |
 | workerCount          | Total count of process (worker) |
 | taskCount            | Total count of threads          |
-| offsetManagerBaseUrl | OffsetManager base URL          |
 
+
+# OffsetManager
+```yaml
+offsetManager:
+  baseUrl: http://localhost:8080 # OffsetMangaer base url
+```
+
+|Property| Description |
+|--------| ----------  |
+| offsetManager.baseUrl | OffsetManager base URL|
+
+
+`offsetManager.baseUrl` decides how to get last offset assigned file keys. \
+Supported types are
+
+- Internal \
+Scan the offset topic partitions using kafka consumer
+- Http(s) \
+Query to the OffsetManager based on URL
 
