@@ -156,9 +156,7 @@ target:
 |offsetTopic| Offset topic name |
 |sinkTopic  | Sink topic name |
 
-# App
-
-
+# Connect
 
 ```yaml
 connect:
