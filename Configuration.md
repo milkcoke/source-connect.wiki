@@ -42,12 +42,12 @@ target:
     offsetTopic: offset-topic
     sinkTopic: target-topic
 
-app:
+connect:
   workerCount: 3
   taskCount: 8 
-  offsetManager:
-    baseUrl: http://localhost:8080 
 
+offsetManager:
+    baseUrl: http://localhost:8080 
 ```
 
 
