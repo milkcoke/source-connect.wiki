@@ -10,10 +10,8 @@ Set record key and value as shown below.
 
 ### Record key
 Use the S3 object path as key
-```json
-{​
-  "object_path": "s3://my-logs-bucket/2025/04/11/20/10_00.json"​
-}
+```txt
+s3://my-logs-bucket/path/file.ndjson
 ```
 
 ### Record value
@@ -24,8 +22,7 @@ Use offset number as value
 
 ### Topic config
 ```txt
-cleanup.policy = compact
-segment.bytes = 16777216 # 16MB
+cleanup.policy = compact # or compact,delete
 ```
 
 
