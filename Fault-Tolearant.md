@@ -9,7 +9,8 @@ Because we can use kafka transactional producer from it.
 Set record key and value as shown below.
 
 ### Record key
-Use the S3 object path as key
+Set the FileKey as Record Key. \
+S3 object file key is set as shown below.
 ```txt
 s3://my-logs-bucket/path/file.ndjson
 ```
