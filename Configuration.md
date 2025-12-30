@@ -47,6 +47,7 @@ connect:
   taskCount: 8 
 
 offsetManager:
+    type: http
     baseUrl: http://localhost:8080 
 ```
 
@@ -173,19 +174,21 @@ connect:
 # OffsetManager
 ```yaml
 offsetManager:
+  type: http
   baseUrl: http://localhost:8080 # OffsetMangaer base url
 ```
 
 |Property| Description |
 |--------| ----------  |
-| offsetManager.baseUrl | OffsetManager base URL|
+| type | Communication Protocol type with the OffsetManager |
+| baseUrl | OffsetManager base URL|
 
+Supported types are as shown below
 
-`offsetManager.baseUrl` decides how to get last offset assigned file keys. \
-Supported types are
-
-- Internal \
+- internal \
 Scan the offset topic partitions using kafka consumer
-- Http(s) \
+- http \
 Query to the OffsetManager based on URL
+
+> ✅ `type` property is case insensitive.
 
