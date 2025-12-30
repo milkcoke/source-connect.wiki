@@ -178,10 +178,10 @@ offsetManager:
   baseUrl: http://localhost:8080 # OffsetMangaer base url
 ```
 
-|Property| Description |
-|--------| ----------  |
-| type | Communication Protocol type with the OffsetManager |
-| baseUrl | OffsetManager base URL|
+|Property| example | Description |
+|--------| ----------  | -----------|
+| type | internal | Communication Protocol type with the OffsetManager |
+| baseUrl | http://localhost:8080 | OffsetManager base URL|
 
 Supported types are as shown below
 
