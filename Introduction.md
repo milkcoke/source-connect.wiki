@@ -1,0 +1,1 @@
+The Source-Connect provides the way from file storage to the kafka with Exactly-Once-Semantics
