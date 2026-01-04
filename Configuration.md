@@ -13,6 +13,7 @@ source:
       - file:///Users/milkcoke/Downloads/logs2
 
     configs:
+      recursive: true
       filters: 
        - type: exclude
          expressions:
