@@ -76,25 +76,3 @@ Task t's File index set is ${i | s_t \leq i \leq e_t }$
 
 
 
----
-
-## 실행 절차
-1. Configuration 에 따라 Worker 가 생성된다. \
-Worker Count - 1 을 넘어서는 Worker 는 생성될 수 없다.
-2. Worker 는 Task 를 생성한다.
-3. TaskAssignor 는 File 을 Task 에게 assign 한다.
-4. 각각의 Task 는 할당받은 파일을 처리하기 시작한다.
-5. 모든 파일을 처리한 Task 는 close 된다.
-
-
-### Worker 역할
-
-- startTask \
-생성한 테스크를 실행한다. \
-테스크는 Runnable 을 상속받기 때문에 executor submit을 실행한다.
-
-- assignFilesToTask \
-파일 목록을 테스크에 전달한다. \
-이 역할은 Worker 가 아닌 TaskAssignor 라는 인터페이스가 별도로 실행한다.
-
-
