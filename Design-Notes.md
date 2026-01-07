@@ -144,19 +144,23 @@ Tasks are distributed across Workers in a **deterministic and balanced** manner.
 - `w`: Index of a specific Worker (`0, 1, ..., W-1`)
 
 - `q`: Base number of Tasks assigned to each Worker (quotient) \
-`q = T / W`
+$floor(\frac{T}{W})$
 - `r`: Number of Workers that receive one additional Task (remainder) \
-`r = T % W`
+$T\ mod\ W$
 
 
-- `s_w`: Starting Task index assigned to Worker `w`
-- `e_w`: Ending Task index assigned to Worker `w`
+- `s_w`: Starting Task index assigned to Worker `w` \
+$s_w: w * q + min(w,r)$
+- `e_w`: Ending Task index assigned to Worker `w` \
+$e_w: (w + 1) * q + min(w + 1, r)$
 
-
-> ✅ Workers with index 0 through r-1 are assigned q + 1 Tasks, \
-while the remaining W - r Workers are assigned q Tasks.
+✅ Worker w's task set is ${i | s_w \leq i \leq e_w }$
 
 This guarantees that all Tasks are distributed as evenly as possible across Workers.
+
+> Workers with index 0 through r-1 are assigned q + 1 Tasks, \
+while the remaining W - r Workers are assigned q Tasks.
+
 
 <img width="960" height="540" alt="Worker-Task_Assignment" src="https://github.com/user-attachments/assets/51359e76-523b-43c1-b558-36cbe96afd7a" />
 
@@ -167,14 +171,19 @@ This guarantees that all Tasks are distributed as evenly as possible across Work
 - t: Index of a specific Task (0, 1, ..., T-1)
 
 - q: Base number of files assigned to each Task (quotient) \
-`q = F / T`
+$floor(\frac{F}{T})$
 - r: Number of Tasks that receive one additional file (remainder) \
-`r = F % T`
+$F\ mod\ T$
 
-- `s_t`: Starting index of the file list assigned to Task `t`
-- `e_t` : Ending index of the file list assigned to Task `t`
+- `s_t`: Starting index of the file list assigned to Task `t` \
+$s_t : t * q + min(t,r)$
+- `e_t` : Ending index of the file list assigned to Task `t` \
+$e_t : (t + 1) * q + min(t + 1, r)  $
 
-> ✅ Tasks with index `0` through `r-1` are assigned `q + 1` files, \
+✅ Task t's File index set is ${i | s_t \leq i \leq e_t }$
+
+
+> Tasks with index `0` through `r-1` are assigned `q + 1` files, \
 while the remaining `T - r` Tasks are assigned `q` files.
 
 <img width="960" height="540" alt="Slide35" src="https://github.com/user-attachments/assets/82dbe5ff-f105-49c6-8891-0c69a36e5af2" />
