@@ -68,3 +68,114 @@ Defining FileKey as a URI enables easy extension to support additional storage s
 |AWS S3 | s3://{bucket}/{key} | s3://my-bucket/my-directory/file.txt|
 |Google Cloud Storage | gs://{bucket}/{key} | gs://my-gcs-bucket/data/file.txt|
 |Azure Blob Storage | azblob://{account}/{container}/{blob-path} | azblob://myaccount.blob.core.windows.net/path/file.txt|
+
+
+# Domain Concept: Worker and Task
+
+The connector adopts a Worker–Task model inspired by Kafka Connect to manage parallelism and orchestration in a scalable and fault-tolerant manner.
+
+### Worker
+
+A **Worker** is the top-level execution boundary of the connector.
+
+Its primary responsibilities include:
+
+- Managing the lifecycle of Tasks
+- Coordinating task execution and state
+- Handling configuration, initialization, and shutdown
+
+### Task
+
+A **Task** is the smallest unit of parallelism within a Worker.
+
+Each Task:
+
+- Executes data processing logic independently
+- Processes one or more `FileKey`
+- Runs concurrently with other Tasks within the same Worker
+
+Tasks are designed to be lightweight and are executed as **threads** within a Worker.
+
+### Execution modes
+
+The Worker–Task model is implemented consistently across different execution environments.
+
+#### Local Mode
+
+In Local Mode, the connector runs as a single operating system process.
+
+- **Worker**: A single JVM process
+- **Tasks**: Multiple threads within the process
+
+
+#### Kubernetes Mode
+
+In Kubernetes Mode, the connector runs in a containerized and orchestrated environment.
+
+- Worker: A Kubernetes Job (Pod)
+- Tasks: Multiple threads running inside the Pod
+
+Each Worker Pod operates independently and can be scaled horizontally by increasing the number of Jobs.
+
+This mode enables:
+- Horizontal scalability via multiple Worker Pods
+- Failure isolation at the Pod level
+
+
+## Coordination
+
+Parallelism is configured explicitly by the user.
+
+```yaml
+connect:
+  workerCount: 3
+  taskCount: 8
+```
+
+- workerCount defines the total number of Workers
+- taskCount defines the total number of Tasks distributed across all Workers
+
+
+#### Worekr-Task Assignment
+Tasks are distributed across Workers in a **deterministic and balanced** manner.
+
+- `W`: Total number of Workers (`totalWorkerCount`)
+- `T`: Total number of Tasks (`totalTaskCount`)
+- `w`: Index of a specific Worker (`0, 1, ..., W-1`)
+
+- `q`: Base number of Tasks assigned to each Worker (quotient) \
+`q = T / W`
+- `r`: Number of Workers that receive one additional Task (remainder) \
+`r = T % W`
+
+
+- `s_w`: Starting Task index assigned to Worker `w`
+- `e_w`: Ending Task index assigned to Worker `w`
+
+
+> ✅ Workers with index 0 through r-1 are assigned q + 1 Tasks, \
+while the remaining W - r Workers are assigned q Tasks.
+
+This guarantees that all Tasks are distributed as evenly as possible across Workers.
+
+<img width="960" height="540" alt="Worker-Task_Assignment" src="https://github.com/user-attachments/assets/51359e76-523b-43c1-b558-36cbe96afd7a" />
+
+#### Task - File Assignment
+
+- F: Total number of files (FileKey count)
+- T: Total number of Tasks (totalTaskCount)
+- t: Index of a specific Task (0, 1, ..., T-1)
+
+- q: Base number of files assigned to each Task (quotient) \
+`q = F / T`
+- r: Number of Tasks that receive one additional file (remainder) \
+`r = F % T`
+
+- `s_t`: Starting index of the file list assigned to Task `t`
+- `e_t` : Ending index of the file list assigned to Task `t`
+
+> ✅ Tasks with index `0` through `r-1` are assigned `q + 1` files, \
+while the remaining `T - r` Tasks are assigned `q` files.
+
+<img width="960" height="540" alt="Slide35" src="https://github.com/user-attachments/assets/82dbe5ff-f105-49c6-8891-0c69a36e5af2" />
+<img width="960" height="540" alt="Slide36" src="https://github.com/user-attachments/assets/3f66b945-0dd1-4293-b3b4-a9981de3926a" />
