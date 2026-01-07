@@ -136,7 +136,7 @@ connect:
 - taskCount defines the total number of Tasks distributed across all Workers
 
 
-#### Worekr-Task Assignment
+#### Worekr - Task Assignment
 Tasks are distributed across Workers in a **deterministic and balanced** manner.
 
 - `W`: Total number of Workers (`totalWorkerCount`)
