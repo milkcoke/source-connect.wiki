@@ -71,38 +71,6 @@ offsetManager:
 |LocalFile | `file:///{absolute file path}` | `file:///Users/milkcoke/a.txt` |
 |AWS S3 | `s3://{bucket}/{key}` | `s3://my-bucket/my-directory/a.txt` |
 
-
-### Why URI format?
-#### (1) URI supports OS-neutral syntax.
-OS uses different separator in File System.
-
-```yaml
-- C:\\Users\milkcoke\a.txt # Windows `\`
-- Users/milkcoke/a.txt # MacOS `/`
-- home/milkcoke/a.txt # Linux `/`
-```
-
-URI supports OS-neutral syntax as shown below.
-
-```yaml
-- file:///C:/Users/milkcoke/a.txt # Windows
-- file:///Users/milkcoke/a.txt # MacOS
-- file:///home/milkcoke/a.txt # Linux
-```
-
-
-#### (2) One abstraction over all FileSystem.
-Support multiple storage types using a uniform URI-based syntax. \
-Suppose you later extend your system to support additional storage backends such as Google Cloud Storage (GCS) and Azure Blob Storage.
-
-| Storage Type | Syntax | Example |
-|--------------|--------|---------|
-| Local File | `file:///{absolute-file-path}` | `file:///Users/milkcoke/a.txt` |
-| AWS S3 | `s3://{bucket}/{key}` | `s3://my-bucket/my-directory/a.txt` |
-| Google Cloud Storage | `gs://{bucket}/{object}` | `gs://my-gcs-bucket/data/file.txt` |
-| Azure Blob Storage | `https://{account}.blob.core.windows.net/{container}/{blob-path}` | `https://myaccount.blob.core.windows.net/images/photo.jpg` 
-
-
 ### Configs
 
 
@@ -112,7 +80,7 @@ filters:
     expressions: <regex | string>
 ```
 
-You can provide `expressions` using [java regex](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/package-summary.html) or sting
+You can provide `expressions` using [java regex](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/package-summary.html) or string
 
 
 
@@ -124,13 +92,13 @@ Consists of multiple processors \
 User define the way how to map and filter the log in files.
 
 ### Processor
-Data transformer supporting operation like filter, map .
-Processor is created by `type` keyword in order you defined.
+Data transformer supporting operations like filter, map .
+The processor is created by `type` keyword in order that you defined.
 
 
 ```yaml
 processing:
-  pipelines: # Define the way how to map and filter the log in files.
+  pipelines: # Define the way to map and filter the log in files.
     - type: trim
     - type: skipBlank
 ```
@@ -162,13 +130,13 @@ target:
 
 ```yaml
 connect:
-  workerCount: 3 # should be greater than or equal to the 1
+  workerCount: 3 # should be greater than or equal to 1
   taskCount: 8 # task count should be greater than or equal to the workerCount
 ```
 
 | Property             | Description                     |
 | -------------------- | ------------------------------- |
-| workerCount          | Total count of process (worker) |
+| workerCount          | Total count of processes (worker) |
 | taskCount            | Total count of threads          |
 
 
