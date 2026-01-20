@@ -75,10 +75,10 @@ Source Connect uses a Transactional Kafka Producer API.
 
 It forces the producer to send a batch of messages, All or Nothing.
 
-## Success Case
+## Transaction Success
 ![Transaction Success Case](https://github.com/user-attachments/assets/fb0fe102-6527-429d-9730-9ea7f01e6290)
 
-## Fail Case
+## Transaction Fail
 ![transaction_fail_diagram](https://github.com/user-attachments/assets/4230b764-6a0f-44e8-b06f-79d50312eeec)
 
 
