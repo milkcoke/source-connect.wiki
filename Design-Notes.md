@@ -70,6 +70,18 @@ Defining FileKey as a URI enables easy extension to support additional storage s
 |Azure Blob Storage | azblob://{account}/{container}/{blob-path} | azblob://myaccount.blob.core.windows.net/path/file.txt|
 
 
+# Exactly Once Semantics
+Source Connect uses a Transactional Kafka Producer API.
+
+It forces the producer to send a batch of messages, All or Nothing.
+
+## Success Case
+![Transaction Success Case](https://github.com/user-attachments/assets/fb0fe102-6527-429d-9730-9ea7f01e6290)
+
+## Fail Case
+![transaction_fail_diagram](https://github.com/user-attachments/assets/4230b764-6a0f-44e8-b06f-79d50312eeec)
+
+
 # Domain Concept: Worker and Task
 
 The connector adopts a Worker–Task model inspired by Kafka Connect to manage parallelism and orchestration in a scalable and fault-tolerant manner.
