@@ -15,6 +15,29 @@
 
 
 
+### Sequnce Diagram 1: Batcher collects logs according to the `batchSize`
+Scenario 1 is Collect batch until batch size is meet \
+Batcher collects message batch until the number of Log reached to the batchSize.
+
+This shows the sequence.
+
+![batchsize_full](https://github.com/user-attachments/assets/461986fc-9bec-4c28-8bd6-00a190477d19)
+
+### Sequence Diagram 2: Pipeline is complete
+
+Scenario 2 illustrates a case in which the Batcher returns a partially filled messageBatch to the Task after the pipeline has completed.
+
+This occurs when the source file reaches EOF during a `nextBatch()` cycle before the messageBatch reaches the configured batch size. \
+(`Reader.read()` returns `null` when EOF is encountered.)
+
+
+![complete](https://github.com/user-attachments/assets/c975851f-a9d2-467b-ab4f-ddf9aee0f8eb)
+
+
+> ✅ A task (client) may repeatedly call `nextBatch()` until the pipeline is complete.
+
+
+
 # Domain Concept: `FileKey`
 
 All source data is identified by a unique identifier called `FileKey`.
