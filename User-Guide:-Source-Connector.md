@@ -2,8 +2,6 @@
 Source Connector supports `yaml` configuration file. \
 User can declare source storage, the way transforming, target storage in a declartive way
 
-These projects consists of `source-connector` and `offset-manager`
-
 # Source Connector
 ## Example Overview
 `applicaiton.yaml` example
@@ -54,13 +52,50 @@ connect:
 offsetManager:
   type: http
   baseUrl: http://localhost:8080 
+
+spring:
+  kafka:
+    bootstrap-servers:
+      - localhost:9092
+      - localhost:9093
+      - localhost:9094
+    producer:
+      acks: -1
+      compression-type: zstd
+      properties:
+        compression.zstd.level: 1 # default: 3
+        key.serializer: org.apache.kafka.common.serialization.StringSerializer
+        value.serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+        security.protocol: PLAINTEXT
+        sasl.mechanism: PLAIN
+
+    consumer:
+      max-poll-records: 50_000 # default: 1000
+      isolation-level: read_committed
+      properties:
+        poll.ms: 100 # default: 100
+        session.timeout.ms: 45_000 # default: 45_000
+        fetch.max.bytes: 57671680  # default: 57671680 (55MB)
+        max.partition.fetch.bytes: 57671680 # default: 1MB
+        # static membership
+        #        group.instance.id: stateless-group
+        key.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value.deserializer: org.apache.kafka.common.serialization.LongDeserializer
+        security.protocol: PLAINTEXT
+        sasl.mechanism: PLAIN
+
+    admin:
+      security:
+        protocol: PLAINTEXT
+      properties:
+        sasl.mechanism: PLAIN
 ```
 
 
 
 
-## Source
-### Storage Configuration
+## Source Configuration
+### Storage
 
 | Property | Description                                     |
 | -------- | ----------------------------------------------- |
@@ -88,7 +123,7 @@ You can provide `expressions` using [java regex](https://docs.oracle.com/en/java
 
 
 
-## Processing
+## Processing Configuration
 User define the way how to procesing each line Log in the Files.
 
 ### Pipeline
@@ -116,7 +151,7 @@ processing:
 This pipeline consists of two processor (trim, skipBlank) .
 So pipeline is trim -> skipBlank
 
-## Target
+## Target Configuraiton
 
 ```yaml
 target:
@@ -130,7 +165,7 @@ target:
 |offsetTopic| Offset topic name |
 |sinkTopic  | Sink topic name |
 
-## Connect
+## Connect Configuration
 
 ```yaml
 connect:
@@ -144,7 +179,9 @@ connect:
 | taskCount            | Total count of threads          |
 
 
-## OffsetManager
+## OffsetManager configuration
+You can configure how to use the OffsetManager component.
+
 ```yaml
 offsetManager:
   type: http
@@ -159,9 +196,24 @@ offsetManager:
 Supported types are as shown below
 
 - internal \
-Scan the offset topic partitions using kafka consumer
+Scan the offset topic partitions using kafka consumer \
+This option means that not using offset manager component. Handle all jobs in the Source Connector itself.
+
 - http \
 Query to the OffsetManager based on URL
 
 > ✅ `type` property is case insensitive.
 
+
+## Spring Kafka configuraiton
+```yaml
+spring:
+  kafka:
+    bootstrap-servers:
+      - localhost:9092
+      - localhost:9093
+      - localhost:9094
+    # ..
+You can refer to [Spring Kafka](https://docs.spring.io/spring-boot/reference/messaging/kafka.html) and [Apache Kafka Client configs](https://kafka.apache.org/41/configuration/consumer-configs/) docs
+
+The properties what they do
