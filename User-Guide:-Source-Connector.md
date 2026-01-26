@@ -3,7 +3,7 @@ Source Connector supports `yaml` configuration file. \
 User can declare source storage, the way transforming, target storage in a declartive way
 
 # Source Connector
-## Example Overview
+## Full Example
 `applicaiton.yaml` example
 
 ```yaml
