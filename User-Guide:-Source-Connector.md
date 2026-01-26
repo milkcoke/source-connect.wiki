@@ -213,7 +213,9 @@ spring:
       - localhost:9092
       - localhost:9093
       - localhost:9094
-    # ..
-You can refer to [Spring Kafka](https://docs.spring.io/spring-boot/reference/messaging/kafka.html) and [Apache Kafka Client configs](https://kafka.apache.org/41/configuration/consumer-configs/) docs
+    # ...
+```
+
+You can refer to the docs [Spring Kafka](https://docs.spring.io/spring-boot/reference/messaging/kafka.html) and [Apache Kafka Client configs](https://kafka.apache.org/41/configuration/consumer-configs/)
 
 The properties what they do
