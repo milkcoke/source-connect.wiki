@@ -1,7 +1,10 @@
-## Design principal
+# Design principal
 Source Connector supports `yaml` configuration file. \
 User can declare source storage, the way transforming, target storage in a declartive way
 
+These projects consists of `source-connector` and `offset-manager`
+
+# Source Connector
 ## Example Overview
 `applicaiton.yaml` example
 
@@ -56,7 +59,7 @@ offsetManager:
 
 
 
-# Source
+## Source
 ### Storage Configuration
 
 | Property | Description                                     |
@@ -85,7 +88,7 @@ You can provide `expressions` using [java regex](https://docs.oracle.com/en/java
 
 
 
-# Processing
+## Processing
 User define the way how to procesing each line Log in the Files.
 
 ### Pipeline
@@ -127,7 +130,7 @@ target:
 |offsetTopic| Offset topic name |
 |sinkTopic  | Sink topic name |
 
-# Connect
+## Connect
 
 ```yaml
 connect:
@@ -141,7 +144,7 @@ connect:
 | taskCount            | Total count of threads          |
 
 
-# OffsetManager
+## OffsetManager
 ```yaml
 offsetManager:
   type: http
@@ -161,4 +164,22 @@ Scan the offset topic partitions using kafka consumer
 Query to the OffsetManager based on URL
 
 > ✅ `type` property is case insensitive.
+
+
+# Offset Manager
+
+## Example
+```yaml
+server:
+  port: 8080 # default: 8080
+
+app:
+  offset-topic: offset-topic
+```
+
+## Server
+`server.port` is the web server port
+
+## App
+`app.offset-topic` is the offset topic name that OffsetManager consumes
 
