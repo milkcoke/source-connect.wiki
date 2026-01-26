@@ -165,21 +165,3 @@ Query to the OffsetManager based on URL
 
 > ✅ `type` property is case insensitive.
 
-
-# Offset Manager
-
-## Example
-```yaml
-server:
-  port: 8080 # default: 8080
-
-app:
-  offset-topic: offset-topic
-```
-
-## Server
-`server.port` is the web server port
-
-## App
-`app.offset-topic` is the offset topic name that OffsetManager consumes
-
