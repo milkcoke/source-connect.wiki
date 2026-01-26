@@ -43,7 +43,7 @@ spring:
 `server.port`: The TCP port where the embedded web server will listen for HTTP(S) API requests.
 
 
-## App
+## Application Configuration
 `app.offset-topic`: (Required) Specifies the name of the Kakfa topic from which the `OffsetManager` consumes file offset updates.
 
 ## Spring configuration
