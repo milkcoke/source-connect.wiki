@@ -1,8 +1,9 @@
 ## Design principal
-Source Connector support `yaml` configuration file. \
+Source Connector supports `yaml` configuration file. \
 User can declare source storage, the way transforming, target storage in a declartive way
 
 ## Example Overview
+`applicaiton.yaml` example
 
 ```yaml
 source:
@@ -48,8 +49,8 @@ connect:
   taskCount: 8 
 
 offsetManager:
-    type: http
-    baseUrl: http://localhost:8080 
+  type: http
+  baseUrl: http://localhost:8080 
 ```
 
 
