@@ -29,14 +29,6 @@ spring:
     admin:
       security:
         protocol: PLAINTEXT
-      
-  mvc:
-    apiversion:
-      default: v1
-      supported:
-        - v1
-      use:
-        header: X-API-Version
 ```
 
 ## Server Configuration
@@ -55,23 +47,4 @@ spring:
 |admin| Kafka Admin Client configuration|
 
 You can refer to the [Kafka Configuration](https://kafka.apache.org/41/configuration/consumer-configs/) 
-
-### MVC Configuration
-The `OffsetManager` exposes HTTP API for querying its internal state. \
-This section configures the API's versioning scheme.
-```yaml
-  mvc:
-    apiversion:
-      default: v1
-      supported:
-        - v1
-      use:
-        header: X-API-Version
-```
-
-|Property|Description|
-|--------|-----------|
-|`apiversion.use`|Specifies that the API version should be passed in an HTTP header (e.g. `X-API-Version: v1`).|
-|`apiversion.default`| The default version accepted when client ommits the request HTTP header|
-|`apiversion.supported`|A list of API versions supported by this service instance.|
 
