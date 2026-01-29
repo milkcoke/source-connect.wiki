@@ -157,7 +157,7 @@ This mode enables:
 - Failure isolation at the Pod level
 
 
-## Coordination
+### Coordination
 
 Parallelism is configured explicitly by the user.
 
@@ -223,3 +223,19 @@ while the remaining `T - r` Tasks are assigned `q` files.
 
 <img width="960" height="540" alt="Slide35" src="https://github.com/user-attachments/assets/82dbe5ff-f105-49c6-8891-0c69a36e5af2" />
 <img width="960" height="540" alt="Slide36" src="https://github.com/user-attachments/assets/3f66b945-0dd1-4293-b3b4-a9981de3926a" />
+
+### Sequence Diagram: Worker and Task
+This shows the sequence that source-connector's start to the finish
+
+![worker_task_kafka_diagram](https://github.com/user-attachments/assets/929dbb4d-86ef-4844-8587-1d6dbc01aaf9)
+
+1. Worker createTasks
+2. Task assignor requests getting offsetMap to the OffsetService
+3. OffsetService find LatestOffset from External Offset Storage (OffsetManager or Kafka Offset Topic)
+4. TaskAssignor assign the offsetMap to the task
+5. Worker create a ThreadPool 
+6. Worker start the tasks in the ThreadPool
+7. Every Task does job in parallel
+8. All tasks done, shutdown gracefully
+
+
